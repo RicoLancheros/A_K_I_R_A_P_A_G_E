@@ -1,0 +1,276 @@
+/* scenes.css — estilos por escena. Todo en coordenadas lógicas 640x480. */
+
+/* ---------- Cuarto (room) ---------- */
+.room {
+  background: #000;
+  cursor: default;
+}
+.room__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+  filter: grayscale(1) contrast(1.05) brightness(0.85);
+}
+/* viñeta/oscurecido para dar ambiente turbio */
+.room__darken {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 50% 45%,
+    rgba(0, 0, 0, 0) 35%,
+    rgba(0, 0, 0, 0.65) 100%
+  );
+  pointer-events: none;
+}
+
+/* Cofre clickeable (placeholder) en una esquina */
+.cofre {
+  position: absolute;
+  left: 64px;
+  bottom: 56px;
+  width: 100px;
+  height: 80px;
+  /* zona táctil cómoda en móvil */
+  padding: 10px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  filter: drop-shadow(0 0 6px rgba(230, 230, 230, 0.35));
+  animation: cofre-late 2.4s ease-in-out infinite;
+}
+.cofre svg {
+  image-rendering: pixelated;
+  display: block;
+}
+.cofre__glow {
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.22), transparent 70%);
+  pointer-events: none;
+  z-index: -1;
+}
+.cofre:hover {
+  filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.6));
+}
+.cofre:disabled {
+  cursor: default;
+}
+@keyframes cofre-late {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.room__hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 16px;
+  text-align: center;
+  font-size: 18px;
+  color: var(--tinta);
+  opacity: 0.45;
+  letter-spacing: 1px;
+  animation: hint-parpadeo 2s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes hint-parpadeo {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 0.5; }
+}
+
+/* ---------- Transición (fade + glitch placeholder) ---------- */
+.transition {
+  background: #000;
+}
+.transition__glitch {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.06) 0px,
+    rgba(255, 255, 255, 0.06) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  opacity: 0;
+  animation: glitch-flash 0.85s steps(2, end);
+}
+@keyframes glitch-flash {
+  0% { opacity: 0; transform: translateX(0); }
+  20% { opacity: 0.9; transform: translateX(-6px); }
+  35% { opacity: 0.2; transform: translateX(5px); }
+  55% { opacity: 0.8; transform: translateX(-3px); }
+  100% { opacity: 0; transform: translateX(0); }
+}
+
+/* ---------- Batalla ---------- */
+.battle {
+  background: #0a0a0a;
+}
+.battle__stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 258px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.battle__boss {
+  max-height: 210px;
+  image-rendering: pixelated;
+  filter: grayscale(1) contrast(1.1);
+}
+.battle__bossfallback {
+  font-family: "Creepster", cursive;
+  font-size: 52px;
+  letter-spacing: 4px;
+  color: #bdbdbd;
+}
+
+/* HUD: barras de HP */
+.battle__hud {
+  position: absolute;
+  top: 10px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  pointer-events: none;
+}
+.hpbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 18px;
+  letter-spacing: 1px;
+}
+.hpbar--mask {
+  flex-direction: row-reverse;
+}
+.hpbar__track {
+  width: 150px;
+  height: 12px;
+  border: 2px solid #cfcfcf;
+  background: #000;
+}
+.hpbar__fill {
+  height: 100%;
+  width: 100%;
+  background: #e8e8e8;
+  transition: width 0.3s ease;
+}
+.hpbar--mask .hpbar__fill {
+  background: #9a9a9a;
+}
+
+/* Caja de mensaje (diálogos) */
+.battle__msg {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  top: 268px;
+  min-height: 66px;
+  border: 2px solid #cfcfcf;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 10px 12px;
+  font-size: 20px;
+  line-height: 1.25;
+}
+
+/* Menú principal y submenús */
+.battle__menu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 24px;
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+.battle__submenu {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 78px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn {
+  font-family: "VT323", monospace;
+  font-size: 22px;
+  color: #e8e8e8;
+  background: #111;
+  border: 2px solid #cfcfcf;
+  padding: 6px 18px;
+  cursor: pointer;
+  letter-spacing: 1px;
+}
+.btn:hover:not(:disabled) {
+  background: #cfcfcf;
+  color: #000;
+}
+.btn--sub {
+  font-size: 20px;
+  padding: 5px 12px;
+}
+.btn--back {
+  font-size: 18px;
+  opacity: 0.85;
+}
+
+/* Canvas del runner: overlay a pantalla completa durante el turno de la máscara */
+.battle__runner {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  background: #0a0a0a;
+  z-index: 5;
+  touch-action: none;
+}
+
+/* ---------- Fin (muerte / victoria) ---------- */
+.end {
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.end__box {
+  text-align: center;
+  padding: 20px;
+  max-width: 560px;
+}
+.end__title {
+  font-family: "Creepster", cursive;
+  font-size: 64px;
+  letter-spacing: 4px;
+  color: #e8e8e8;
+}
+.end--death .end__title {
+  color: #c23b3b;
+}
+.end__sub {
+  font-size: 22px;
+  opacity: 0.8;
+  margin: 12px 0 24px;
+  line-height: 1.3;
+}
+.end__btn {
+  font-size: 24px;
+}

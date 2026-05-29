@@ -1,0 +1,10 @@
+# Capturas de desarrollo (screenshots de localhost para revisión visual)
+.dev-shots/
+
+# Herramientas de desarrollo (Playwright para capturas) — NO forman parte del juego
+node_modules/
+package.json
+package-lock.json
+*.log
+.DS_Store
+Thumbs.db
